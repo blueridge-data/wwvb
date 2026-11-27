@@ -1,0 +1,21 @@
+/dts-v1/;
+/plugin/;
+
+// #include <dt-bindings/gpio/gpio.h>
+
+/ {
+    compatible = "brcm,bcm2837";
+
+    fragment@0 {
+        target-path = "/";
+
+        __overlay__ {
+            wwvb_receiver: wwvb-receiver {
+                compatible = "custom,wwvb-receiver";
+                signal-gpios = <&gpio 17 0>;
+//		  gpios = <&gpio 17 GPIO_ACTIVE_HIGH>;
+                status = "okay";
+            };
+        };
+    };
+};
